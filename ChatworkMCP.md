@@ -25,9 +25,48 @@ MCP Client (ChatGPT Codex, Claude code etc...) から、ローカルのMCP Serve
 
 ### Codexの設定
 各々のCodex ClientにMCP Serverの設定を行う。
-#### Claude code の場合
+#### Claude Desktop, code の場合
 [chatwork-mcp-server](https://github.com/chatwork/chatwork-mcp-server)  
-→ 「セットアップ」→  「Claude Desktop」 or 「Claude Code」 を参照。
+→ 「セットアップ」→  「Claude Desktop」 or 「Claude Code」 を参照。  
+
+2026.12.7 追記  
+Claude Desktop (Mac版)では以下で出来ました。  
+##### 設定を開く
+「設定」 → 「デスクトップアプリ」→「拡張機能」→「ローカル MCP サーバー」を開く。  
+「設定を編集」から「claude_desktop_config.json」を開く。
+
+##### 設定の編集
+既存の設定が開かれるため、 `mcpServers` セクションを追記する。
+```
+{
+  "preferences": {
+    "...": "既存の内容はそのまま"
+  }, ← カンマを入れる. (JSONの項目区切り)
+  "mcpServers": {
+    "chatwork": {
+      "command": "npx",
+      "args": ["@chatwork/mcp-server"],
+      "env": {"CHATWORK_API_TOKEN": "API token文字列"}
+    }
+  }
+```
+
+##### 設定の反映
+Claude アプリを終了させ、その後起動させる。
+
+
+##### 設定の反映確認
+「設定」→「デスクトップアプリ」→「拡張機能」→「ローカル MCP サーバー」を開く。  
+→ `chatwork` が表示されていることを確認する。  
+
+以下の表示であればOK。
+
+|項目|値|
+|---|---|
+|Chatwork|実行中|
+|コマンド|npx|
+|引数|@chatwork/mcp-server|
+|詳細オプション: 環境変数| `CHATWORK_API_TOKEN=API Token文字列` |
 
 
 #### ChatGPT codex アプリケーション 場合
