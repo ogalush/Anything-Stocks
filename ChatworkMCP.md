@@ -1,11 +1,10 @@
 # Chatwork MCP Serverを利用する
-## 概要
+# 概要
 Chatworkの書き込み量が増えてきたため、人の目でChatworkの投稿を追いかけるのが難しくなってきた。  
 MCP Server を利用して必要な情報をSummaryで取得できるようにする。
 
 
-## 構成
-### 概要
+# 構成
 Chatwork公式 [chatwork-mcp-server](https://github.com/chatwork/chatwork-mcp-server) を利用する。  
   
 MCP Client (ChatGPT Codex, Claude code etc...) から、ローカルのMCP Serverを介してChatworkのチャットを取得する構成。  
@@ -14,34 +13,36 @@ MCP Client (ChatGPT Codex, Claude code etc...) から、ローカルのMCP Serve
 [Mac] → [MCP Client(ChatGPT codex等)] → (Chatwork API Token) → [Chatwork 認証] → [Chatworkチャットルーム]
 ```
 
-## 手順
-### API Token取得
+# 手順
+## API Token取得
 [Chatwork → API → APIトークン](https://www.chatwork.com/service/packages/chatwork/subpackages/api/token.php)から、API Tokenを取得する。  
 ※ APIトークンは第三者に開示しないよう、取り扱いに注意して管理すること。  
+※ APIトークンはチャットなどへ貼らないでください。  
+漏れた場合、ご自身としてなりすまし投稿されてしまうリスクがあるためです。
   
 参考:  
 * [Chatwork: APIトークンを発行する](https://help.chatwork.com/hc/ja/articles/115000172402-API%E3%83%88%E3%83%BC%E3%82%AF%E3%83%B3%E3%82%92%E7%99%BA%E8%A1%8C%E3%81%99%E3%82%8B)
 * [Chatwork APIへようこそ!](https://developer.chatwork.com/docs/getting-started)
 
-### Codexの設定
-各々のCodex ClientにMCP Serverの設定を行う。
-#### Claude Desktop, code の場合
+## MCP Clientの設定
+各々のMCP Clientに合わせた設定を行う。
+### Claude Desktop, code の場合
 [chatwork-mcp-server](https://github.com/chatwork/chatwork-mcp-server)  
 → 「セットアップ」→  「Claude Desktop」 or 「Claude Code」 を参照。  
 
 2026.12.7 追記  
 Claude Desktop (Mac版)では以下で出来ました。  
-##### 設定を開く
+#### 設定を開く
 「設定」 → 「デスクトップアプリ」→「拡張機能」→「ローカル MCP サーバー」を開く。  
 「設定を編集」から「claude_desktop_config.json」を開く。
 
-##### 設定の編集
+#### 設定の編集
 既存の設定が開かれるため、 `mcpServers` セクションを追記する。
 ```
 {
   "preferences": {
-    "...": "既存の内容はそのまま"
-  }, ← カンマを入れる. (JSONの項目区切り)
+    (既存の内容。ここは変更しない)
+  },
   "mcpServers": {
     "chatwork": {
       "command": "npx",
@@ -49,13 +50,15 @@ Claude Desktop (Mac版)では以下で出来ました。
       "env": {"CHATWORK_API_TOKEN": "API token文字列"}
     }
   }
+...(略)...
+}
 ```
 
-##### 設定の反映
+#### 設定の反映
 Claude アプリを終了させ、その後起動させる。
 
 
-##### 設定の反映確認
+#### 設定の反映確認
 「設定」→「デスクトップアプリ」→「拡張機能」→「ローカル MCP サーバー」を開く。  
 → `chatwork` が表示されていることを確認する。  
 
@@ -69,7 +72,7 @@ Claude アプリを終了させ、その後起動させる。
 |詳細オプション: 環境変数| `CHATWORK_API_TOKEN=API Token文字列` |
 
 
-#### ChatGPT codex アプリケーション 場合
+### ChatGPT codex アプリケーション 場合
 1. ChatGPT アプリ → 「設定」 → 「プラグイン」を開く
 2. 「プラグイン」 → 「追加」 → 「MCP サーバを追加」を開く
 3. 以下の項目を入力する
@@ -88,13 +91,13 @@ Claude アプリを終了させ、その後起動させる。
 5. ChatGPT アプリを再起動する。  
 MCP Server の情報をアプリで読み込むため、アプリを終了・開始する。
 
-#### ChatGPT codex CLI の場合
-##### codexインストール
+### ChatGPT codex CLI の場合
+#### codexインストール
 ```
 % brew install --cask codex
 ※ homebrew が入っている事が前提.
 ```
-##### codex設定
+#### codex設定
 ```
 % vim ~/.codex/config.toml
 ----
@@ -106,7 +109,8 @@ args = ["-y", "@chatwork/mcp-server"]
 CHATWORK_API_TOKEN = "YOUR_CHATWORK_API_TOKEN"
 ----
 ```
-##### codex 確認
+
+#### codex 確認
 ```
 % codex
 > /mcp
@@ -124,7 +128,7 @@ CHATWORK_API_TOKEN = "YOUR_CHATWORK_API_TOKEN"
 ----
 ```
 
-### Chatwork から情報を取得する。
+## Chatwork から情報を取得する。
 1. チャットルーム一覧を取得する
 最初の例としてチャットルーム一覧を取得する。
 ```
